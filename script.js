@@ -1,6 +1,8 @@
 (() => {
   const nav = document.querySelector('.site-nav');
   const menuToggle = document.querySelector('.menu-toggle');
+  const dropdown = document.querySelector('.nav-dropdown');
+  const dropdownToggle = document.querySelector('.dropdown-toggle');
 
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', () => {
@@ -11,14 +13,23 @@
     });
   }
 
+  if (dropdown && dropdownToggle) {
+    dropdownToggle.addEventListener('click', () => {
+      const open = dropdown.classList.toggle('is-open');
+      dropdownToggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+
   document.querySelectorAll('.site-nav a').forEach((link) => {
     link.addEventListener('click', () => {
       if (nav) nav.classList.remove('is-open');
+      if (dropdown) dropdown.classList.remove('is-open');
       if (menuToggle) {
         menuToggle.setAttribute('aria-expanded', 'false');
         menuToggle.setAttribute('aria-label', 'Menüyü aç');
         menuToggle.textContent = '☰';
       }
+      if (dropdownToggle) dropdownToggle.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -38,9 +49,9 @@
         '',
         `Ad Soyad: ${name}`,
         `Telefon: ${phone}`,
-        `Ürün: ${product}`,
+        `Talep: ${product}`,
         `İstenen Tarih: ${date || 'Belirtilmedi'}`,
-        `Adet / Porsiyon: ${quantity || 'Belirtilmedi'}`,
+        `Kişi / Adet: ${quantity || 'Belirtilmedi'}`,
         '',
         'Mesajım:',
         message
