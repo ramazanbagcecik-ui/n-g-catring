@@ -5,9 +5,9 @@ Mobil ve masaüstü uyumlu statik web sitesi.
 ## Site dosyaları
 - `index.html` — Anasayfa ve sipariş / rezervasyon formu.
 - `ikramliklar.html` — İkramlık çeşitleri.
-- `nisan-menusu.html` — Nişan Menüsü.
-- `dogum-gunu-menusu.html` — Doğum Günü Menüsü.
-- `ozel-gun-menusu.html` — Özel Gün Menüsü.
+- `nisan-menusu.html` — Nişan Sofraları.
+- `dogum-gunu-menusu.html` — Doğum Günü Kutlamaları.
+- `ozel-gun-menusu.html` — Özel Gün Davetleri.
 - `galeri.html` — Ayrı fotoğraf galerisi sayfası.
 - `hakkimizda.html` — Ayrı Hakkımızda sayfası; fotoğraf alanları sonradan doldurulabilir.
 - `style.css` — Ortak tasarım ve mobil düzen.
@@ -17,9 +17,9 @@ Mobil ve masaüstü uyumlu statik web sitesi.
 - Anasayfa
 - İkramlıklar
 - Özel Gün Menüleri
-  - Nişan Menüsü
-  - Doğum Günü Menüsü
-  - Özel Gün Menüsü
+  - Nişan Sofraları
+  - Doğum Günü Kutlamaları
+  - Özel Gün Davetleri
 - Galeri
 - Hakkımızda
 - Rezervasyon
