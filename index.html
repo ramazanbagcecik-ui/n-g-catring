@@ -1,767 +1,105 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>N&G Catering | Özel Günler Catering</title>
-
-<meta name="description" content="N&G Catering ile nişan, düğün, doğum günü ve özel günleriniz için unutulmaz lezzetler.">
-<meta name="theme-color" content="#F3EBDD">
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --krem: #F3EBDD;
-    --kahve: #493020;
-    --yesil: #214735;
-    --beyaz: #FFFFFF;
-    --siyah: #000000;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--krem);
-    color: var(--kahve);
-    font-family: Arial, sans-serif;
-    line-height: 1.7;
-}
-
-/* ÜST MENÜ */
-
-header {
-    background: var(--krem);
-    padding: 18px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 12px #49302015;
-}
-
-.logo {
-    color: var(--siyah);
-    text-decoration: none;
-    font-size: 27px;
-    font-weight: bold;
-    line-height: 1.1;
-}
-
-.logo span {
-    display: block;
-    font-size: 13px;
-    letter-spacing: 5px;
-    text-align: center;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-nav a, .dropdown-btn {
-    color: var(--kahve);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 15px;
-}
-
-nav a:hover, .dropdown-btn:hover {
-    color: var(--yesil);
-}
-
-.dropdown {
-    position: relative;
-}
-
-.dropdown-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font: inherit;
-    padding: 10px 0;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    min-width: 220px;
-    background: var(--beyaz);
-    border-radius: 10px;
-    box-shadow: 0 8px 25px #00000018;
-    overflow: hidden;
-}
-
-.dropdown-content a {
-    display: block;
-    padding: 13px 18px;
-    font-weight: normal;
-}
-
-.dropdown-content a:hover {
-    background: var(--yesil);
-    color: white;
-}
-
-.dropdown:hover .dropdown-content,
-.dropdown:focus-within .dropdown-content,
-.dropdown.open .dropdown-content {
-    display: block;
-}
-
-.reservation-btn {
-    background: var(--yesil);
-    color: white !important;
-    padding: 12px 23px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.reservation-btn:hover {
-    background: var(--kahve);
-}
-
-.menu-toggle {
-    display: none;
-    background: var(--yesil);
-    color: white;
-    border: none;
-    padding: 9px 13px;
-    border-radius: 6px;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-/* ANASAYFA */
-
-.hero {
-    min-height: 540px;
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    padding: 55px 6%;
-    gap: 35px;
-}
-
-.hero-text h1 {
-    font-family: Georgia, serif;
-    font-size: clamp(34px, 4vw, 55px);
-    line-height: 1.2;
-    margin-bottom: 20px;
-    color: var(--kahve);
-}
-
-.hero-text p {
-    font-size: 17px;
-    margin-bottom: 28px;
-}
-
-.hero-image img {
-    width: 100%;
-    height: 420px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-.green-btn {
-    display: inline-block;
-    background: var(--yesil);
-    color: white;
-    text-decoration: none;
-    padding: 14px 25px;
-    border-radius: 8px;
-    font-weight: bold;
-    border: none;
-    cursor: pointer;
-}
-
-.green-btn:hover {
-    background: var(--kahve);
-}
-
-/* GENEL BÖLÜMLER */
-
-section {
-    padding: 65px 6%;
-}
-
-.section-title {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-title h2 {
-    font-family: Georgia, serif;
-    font-size: 35px;
-    color: var(--kahve);
-}
-
-.section-title p {
-    margin-top: 8px;
-}
-
-/* MENÜ KARTLARI */
-
-.menu-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
-}
-
-.card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 5px 18px #49302012;
-    transition: transform 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-}
-
-.card img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-    display: block;
-}
-
-.card h3 {
-    background: var(--yesil);
-    color: white;
-    padding: 15px;
-    text-align: center;
-    font-size: 17px;
-}
-
-/* HAKKIMIZDA */
-
-.about {
-    background: var(--yesil);
-    color: white;
-    text-align: center;
-    border-radius: 15px;
-    margin: 20px 6%;
-}
-
-.about h2 {
-    font-family: Georgia, serif;
-    font-size: 34px;
-    margin-bottom: 15px;
-}
-
-.about p {
-    max-width: 750px;
-    margin: auto;
-}
-
-/* GALERİ */
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.gallery-grid img {
-    width: 100%;
-    height: 240px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-/* REZERVASYON */
-
-.reservation {
-    background: white;
-    border-radius: 15px;
-    max-width: 700px;
-    margin: auto;
-    padding: 35px;
-}
-
-.reservation h2 {
-    text-align: center;
-    font-family: Georgia, serif;
-    margin-bottom: 22px;
-}
-
-.reservation input,
-.reservation select,
-.reservation textarea {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 15px;
-    border: 1px solid #d8cabb;
-    border-radius: 7px;
-    background: #fffdf9;
-    font-size: 15px;
-    font-family: inherit;
-}
-
-.reservation textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.reservation button {
-    width: 100%;
-    font-size: 16px;
-}
-
-/* ALT BİLGİ */
-
-footer {
-    background: var(--yesil);
-    color: white;
-    padding: 35px 6%;
-    text-align: center;
-}
-
-footer p {
-    margin: 5px 0;
-}
-
-/* WHATSAPP */
-
-.whatsapp {
-    position: fixed;
-    right: 23px;
-    bottom: 23px;
-    width: 62px;
-    height: 62px;
-    background: #20bd5a;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    font-size: 30px;
-    font-weight: bold;
-    z-index: 2000;
-    box-shadow: 0 0 0 0 #20bd5a80;
-    animation: yanip-son 1.5s infinite;
-}
-
-@keyframes yanip-son {
-    0% {
-        box-shadow: 0 0 0 0 #20bd5a90;
-        transform: scale(1);
-    }
-    50% {
-        box-shadow: 0 0 0 13px #20bd5a20;
-        transform: scale(1.08);
-    }
-    100% {
-        box-shadow: 0 0 0 0 #20bd5a00;
-        transform: scale(1);
-    }
-}
-
-/* MOBİL UYUM */
-
-@media (max-width: 900px) {
-    .menu-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    nav {
-        gap: 14px;
-    }
-}
-
-@media (max-width: 700px) {
-    header {
-        flex-wrap: wrap;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 5px;
-        padding-top: 18px;
-    }
-
-    nav.active {
-        display: flex;
-    }
-
-    nav a, .dropdown-btn {
-        display: block;
-        width: 100%;
-        padding: 12px;
-    }
-
-    .dropdown-content {
-        position: static;
-        box-shadow: none;
-        width: 100%;
-        background: #e9dfd0;
-    }
-
-    .dropdown-content a {
-        padding-left: 28px;
-    }
-
-    .reservation-btn {
-        text-align: center;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 35px;
-    }
-
-    .hero-image img {
-        height: 280px;
-    }
-
-    .menu-cards {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .gallery-grid img {
-        height: 160px;
-    }
-
-    section {
-        padding: 45px 5%;
-    }
-
-    .about {
-        margin: 10px 5%;
-        padding: 35px 20px;
-    }
-
-    .reservation {
-        padding: 22px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-    }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="N&G Catering; nişan, düğün, doğum günü, gün davetleri ve günlük ev yemekleri için lezzetli seçenekler sunar.">
+  <meta name="theme-color" content="#f3ebdd">
+  <title>N&G Catering | Özel Günler ve Ev Yemekleri</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-
-<header>
-
-    <a href="#anasayfa" class="logo">
-        N&G
-        <span>CATERING</span>
-    </a>
-
-    <button class="menu-toggle" id="menuToggle"
-        aria-label="Menüyü aç" aria-expanded="false">☰</button>
-
-    <nav id="mainNav">
-
-        <a href="#anasayfa">Anasayfa</a>
-
-        <div class="dropdown" id="dropdown">
-            <button class="dropdown-btn"
-                aria-expanded="false" aria-haspopup="true">
-                Menülerimiz ▼
-            </button>
-
-            <div class="dropdown-content">
-                <a href="#nisan">Nişan Menüsü</a>
-                <a href="#dugun">Düğün Menüsü</a>
-                <a href="#dogum">Doğum Günü Menüsü</a>
-                <a href="#gun">Gün Menüsü</a>
-            </div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="N&G Catering ana sayfa"><span class="brand-main">N&G</span><span class="brand-sub">CATERING</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="index.html" aria-current="page">Anasayfa</a>
+      <div class="dropdown">
+        <button class="dropdown-toggle" type="button" aria-expanded="false">Menülerimiz <span class="chevron"></span></button>
+        <div class="dropdown-menu">
+          <a href="nisan.html">Nişan Menüsü</a>
+          <a href="dugun.html">Düğün Menüsü</a>
+          <a href="dogum-gunu.html">Doğum Günü Menüsü</a>
+          <a href="gun.html">Gün Menüsü</a>
+          <a href="gunluk-ev-yemekleri.html">Günlük Ev Yemekleri</a>
         </div>
-
-        <a href="#galeri">Galeri</a>
-        <a href="#hakkimizda">Hakkımızda</a>
-
-        <a href="#rezervasyon" class="reservation-btn">
-            Rezervasyon
-        </a>
-
+      </div>
+      <a href="#galeri">Galeri</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a class="nav-cta" href="#rezervasyon">Rezervasyon</a>
     </nav>
+  </header>
 
-</header>
+  <main>
+    <section class="hero" id="anasayfa">
+      <div>
+        <p class="eyebrow">N&G Catering'e hoş geldiniz</p>
+        <h1>Güzel anlara, özenle hazırlanan lezzetler.</h1>
+        <p class="hero-copy">Nişan, düğün, doğum günü, özel buluşmalar ve günlük sofralar için lezzetli seçenekleri bir araya getiriyoruz. Sizin için anlamlı olan günlere özenle eşlik ediyoruz.</p>
+        <a class="button" href="#rezervasyon">Rezervasyon Oluştur</a>
+      </div>
+      <div class="hero-media" role="img" aria-label="Ana sayfa için etkinlik fotoğrafı eklenecek">
+        <span class="image-note">Özel sofralar, güzel anılar ve paylaşmanın keyfi.</span>
+      </div>
+    </section>
 
-<!-- ANASAYFA -->
-
-<main>
-
-<section class="hero" id="anasayfa">
-
-    <div class="hero-text">
-
-        <h1>En Özel Günlerinize Lezzet Katıyoruz</h1>
-
-        <p>
-            Nişan, düğün, doğum günü ve özel davetlerinizde
-            özenle hazırlanan lezzetlerimizle
-            güzel anlarınıza eşlik ediyoruz.
-        </p>
-
-        <a href="#rezervasyon" class="green-btn">
-            Rezervasyon Oluştur
-        </a>
-
+    <div class="promise-strip" aria-label="N&G Catering yaklaşımı">
+      <div class="promise"><strong>Özenli Hazırlık</strong><span>Her ayrıntıya dikkat eden bir yaklaşım</span></div>
+      <div class="promise"><strong>Özel Günler</strong><span>Birlikte kutlanan güzel anlar</span></div>
+      <div class="promise"><strong>Ev Lezzetleri</strong><span>Günlük sofralara uygun seçenekler</span></div>
     </div>
 
-    <div class="hero-image">
-        <img
-        src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=85"
-        alt="Şık davet ve organizasyon masası">
-    </div>
+    <section class="section" id="menulerimiz">
+      <div class="section-heading"><p class="eyebrow">Size özel seçenekler</p><h2>Menülerimiz</h2><p>İhtiyacınıza uygun sayfayı seçin; fotoğraflar ve menü ayrıntıları burada yer alacak.</p></div>
+      <div class="card-grid five">
+        <a class="menu-card" href="nisan.html"><div class="photo-placeholder"><span>Nişan fotoğrafı eklenecek</span></div><h3 class="card-title">Nişan Menüsü</h3></a>
+        <a class="menu-card" href="dugun.html"><div class="photo-placeholder"><span>Düğün fotoğrafı eklenecek</span></div><h3 class="card-title">Düğün Menüsü</h3></a>
+        <a class="menu-card" href="dogum-gunu.html"><div class="photo-placeholder"><span>Doğum günü fotoğrafı eklenecek</span></div><h3 class="card-title">Doğum Günü Menüsü</h3></a>
+        <a class="menu-card" href="gun.html"><div class="photo-placeholder"><span>Gün menüsü fotoğrafı eklenecek</span></div><h3 class="card-title">Gün Menüsü</h3></a>
+        <a class="menu-card" href="gunluk-ev-yemekleri.html"><div class="photo-placeholder"><span>Ev yemeği fotoğrafı eklenecek</span></div><h3 class="card-title">Günlük Ev Yemekleri</h3></a>
+      </div>
+    </section>
 
-</section>
+    <section class="section section-light" id="galeri">
+      <div class="section-heading"><p class="eyebrow">Görseller</p><h2>Galerimiz</h2><p>Birbirinden güzel sofralarımızın ve sunumlarımızın fotoğrafları burada yer alacak.</p></div>
+      <div class="gallery-grid">
+        <div class="photo-placeholder"><span>Fotoğraf 1 eklenecek</span></div>
+        <div class="photo-placeholder"><span>Fotoğraf 2 eklenecek</span></div>
+        <div class="photo-placeholder"><span>Fotoğraf 3 eklenecek</span></div>
+      </div>
+    </section>
 
-<!-- MENÜLERİMİZ -->
+    <section class="section" id="hakkimizda">
+      <div class="about-panel"><p class="eyebrow" style="color:#e9dece">N&G Catering</p><h2>Her sofrada özen, her buluşmada güzel bir an.</h2><p>N&G Catering olarak özel gün sofraları ve günlük ev yemekleri için farklı seçenekleri bir araya getirmeyi hedefliyoruz. Menü içeriklerimizi ve hizmet ayrıntılarımızı yakında burada paylaşacağız.</p></div>
+    </section>
 
-<section id="menuler">
-
-    <div class="section-title">
-        <h2>Menülerimiz</h2>
-        <p>Her özel güne, özenle hazırlanan lezzetler.</p>
-    </div>
-
-    <div class="menu-cards">
-
-        <article class="card" id="nisan">
-            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
-            alt="Nişan organizasyonu">
-            <h3>Nişan Menüsü</h3>
-        </article>
-
-        <article class="card" id="dugun">
-            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85"
-            alt="Düğün organizasyonu">
-            <h3>Düğün Menüsü</h3>
-        </article>
-
-        <article class="card" id="dogum">
-            <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=85"
-            alt="Doğum günü organizasyonu">
-            <h3>Doğum Günü Menüsü</h3>
-        </article>
-
-        <article class="card" id="gun">
-            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=85"
-            alt="Özel gün sofrası">
-            <h3>Gün Menüsü</h3>
-        </article>
-
-    </div>
-
-</section>
-
-<!-- HAKKIMIZDA -->
-
-<section class="about" id="hakkimizda">
-
-    <h2>N&G Catering Hakkında</h2>
-
-    <p>
-        Her davetin kendine özel bir hikâyesi vardır.
-        Biz de bu hikâyelere lezzet, özen ve
-        sıcaklık katmak için çalışıyoruz.
-        Özel günlerinizi unutulmaz kılmak
-        için yanınızdayız.
-    </p>
-
-</section>
-
-<!-- GALERİ -->
-
-<section id="galeri">
-
-    <div class="section-title">
-        <h2>Galerimiz</h2>
-        <p>Özel günlerden güzel kareler.</p>
-    </div>
-
-    <div class="gallery-grid">
-
-        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=85" alt="Davet masası">
-
-        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=85" alt="Organizasyon dekorasyonu">
-
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Özel davet">
-
-    </div>
-
-</section>
-
-<!-- REZERVASYON -->
-
-<section id="rezervasyon">
-
-    <div class="reservation">
-
-        <h2>Rezervasyon Oluştur</h2>
-
-        <form id="reservationForm">
-
-            <input type="text" id="name"
-            placeholder="Adınız Soyadınız" required>
-
-            <input type="tel" id="phone"
-            placeholder="Telefon Numaranız" required>
-
-            <select id="event" required>
-                <option value="">Etkinlik Türünü Seçiniz</option>
-                <option>Nişan Menüsü</option>
-                <option>Düğün Menüsü</option>
-                <option>Doğum Günü Menüsü</option>
-                <option>Gün Menüsü</option>
-                <option>Diğer</option>
-            </select>
-
-            <input type="date" id="date">
-
-            <textarea id="message"
-            placeholder="Mesajınızı yazınız..." required></textarea>
-
-            <button type="submit" class="green-btn">
-                WhatsApp ile Gönder
-            </button>
-
+    <section class="reservation-section" id="rezervasyon">
+      <div class="reservation-wrap">
+        <div class="reservation-heading"><h2>Rezervasyon Talebi</h2><p>Bilgilerinizi yazın. Gönderdiğinizde WhatsApp mesajınız hazırlanacak.</p></div>
+        <form class="reservation-form" data-default-event="">
+          <div class="form-field"><label for="home-name">Adınız Soyadınız *</label><input id="home-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="form-field"><label for="home-phone">Telefon Numaranız *</label><input id="home-phone" name="phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></div>
+          <div class="form-field"><label for="home-event">Hangi menüyle ilgileniyorsunuz? *</label><select id="home-event" name="event" required><option value="">Seçiniz</option><option>Nişan Menüsü</option><option>Düğün Menüsü</option><option>Doğum Günü Menüsü</option><option>Gün Menüsü</option><option>Günlük Ev Yemekleri</option><option>Diğer</option></select></div>
+          <div class="form-field"><label for="home-date">Etkinlik / Teslimat Tarihi</label><input id="home-date" name="date" type="date"></div>
+          <div class="form-field"><label for="home-guests">Kişi Sayısı (isteğe bağlı)</label><input id="home-guests" name="guests" type="number" min="1" placeholder="Örn. 30"></div>
+          <div class="form-field full"><label for="home-message">Mesajınız *</label><textarea id="home-message" name="message" placeholder="İstediğiniz menü veya organizasyon hakkında bilgi yazın..." required></textarea></div>
+          <button class="button form-submit" type="submit">WhatsApp ile Gönder</button>
+          <p class="form-hint">WhatsApp açıldığında mesajı göndermek için uygulamada ayrıca Gönder'e basmanız gerekir.</p>
         </form>
+      </div>
+    </section>
+  </main>
 
-    </div>
+  <footer class="site-footer">
+    <div class="footer-brand">N&G CATERING</div>
+    <p>Özel günler ve günlük sofralar için özenle.</p>
+    <div class="footer-links"><a href="index.html">Anasayfa</a><a href="nisan.html">Nişan</a><a href="dugun.html">Düğün</a><a href="dogum-gunu.html">Doğum Günü</a><a href="gun.html">Gün</a><a href="gunluk-ev-yemekleri.html">Günlük Ev Yemekleri</a><a href="#rezervasyon">Rezervasyon</a></div>
+    <p>© <span class="year">2026</span> N&G Catering. Tüm hakları saklıdır.</p>
+  </footer>
 
-</section>
-
-</main>
-
-<!-- ALT BİLGİ -->
-
-<footer>
-
-    <h2>N&G CATERING</h2>
-
-    <p>Özel Günlerinize Lezzet Katıyoruz.</p>
-
-    <p>© 2026 N&G Catering - Tüm Hakları Saklıdır.</p>
-
-</footer>
-
-<!-- SABİT WHATSAPP -->
-
-<a class="whatsapp"
-href="https://wa.me/905340532730"
-target="_blank"
-rel="noopener noreferrer"
-aria-label="WhatsApp üzerinden bize ulaşın">
-    ☎
-</a>
-
-<script>
-
-// MOBİL MENÜ
-
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-menuToggle.addEventListener("click", function() {
-
-    const isOpen = mainNav.classList.toggle("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-});
-
-// MOBİL AÇILIR MENÜ
-
-const dropdown = document.getElementById("dropdown");
-const dropdownBtn = dropdown.querySelector(".dropdown-btn");
-
-dropdownBtn.addEventListener("click", function() {
-
-    const isOpen = dropdown.classList.toggle("open");
-
-    dropdownBtn.setAttribute("aria-expanded", isOpen);
-
-});
-
-// MENÜ LİNKİNE TIKLANINCA MOBİL MENÜYÜ KAPAT
-
-document.querySelectorAll("#mainNav a").forEach(function(link) {
-
-    link.addEventListener("click", function() {
-        mainNav.classList.remove("active");
-        dropdown.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        dropdownBtn.setAttribute("aria-expanded", "false");
-    });
-
-});
-
-// REZERVASYON WHATSAPP GÖNDERİMİ
-
-document.getElementById("reservationForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const name = document.getElementById("name").value;
-    const phone = document.getElementById("phone").value;
-    const event = document.getElementById("event").value;
-    const date = document.getElementById("date").value;
-    const message = document.getElementById("message").value;
-
-    const whatsappMessage =
-`Merhaba N&G Catering,
-
-Rezervasyon talebinde bulunmak istiyorum.
-
-Ad Soyad: ${name}
-Telefon: ${phone}
-Etkinlik: ${event}
-Tarih: ${date || "Belirtilmedi"}
-
-Mesajım:
-${message}`;
-
-    const whatsappURL =
-    "https://wa.me/905340532730?text=" +
-    encodeURIComponent(whatsappMessage);
-
-    window.open(whatsappURL, "_blank");
-
-});
-
-</script>
-
+  <a class="whatsapp-float" href="https://wa.me/905340532730" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden N&G Catering'e ulaşın" title="WhatsApp ile iletişim">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.89-9.884 2.64 0 5.12 1.03 6.984 2.897a9.82 9.82 0 0 1 2.89 6.99c-.003 5.45-4.437 9.885-9.881 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.89c0 2.096.547 4.142 1.588 5.946L.057 24l6.335-1.662a11.86 11.86 0 0 0 5.657 1.441h.005c6.554 0 11.89-5.335 11.893-11.89a11.82 11.82 0 0 0-3.482-8.401z"/></svg>
+  </a>
 </body>
 </html>
-

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="N&G Catering nişan menüsü. Nişan sofraları ve ikram seçenekleri için bize ulaşın.">
+  <meta name="theme-color" content="#f3ebdd">
+  <title>Nişan Menüsü | N&G Catering</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="N&G Catering ana sayfa"><span class="brand-main">N&G</span><span class="brand-sub">CATERING</span></a>
+    <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="index.html">Anasayfa</a>
+      <div class="dropdown">
+        <button class="dropdown-toggle" type="button" aria-expanded="false">Menülerimiz <span class="chevron"></span></button>
+        <div class="dropdown-menu">
+          <a href="nisan.html">Nişan Menüsü</a>
+          <a href="dugun.html">Düğün Menüsü</a>
+          <a href="dogum-gunu.html">Doğum Günü Menüsü</a>
+          <a href="gun.html">Gün Menüsü</a>
+          <a href="gunluk-ev-yemekleri.html">Günlük Ev Yemekleri</a>
+        </div>
+      </div>
+      <a href="index.html#galeri">Galeri</a>
+      <a href="index.html#hakkimizda">Hakkımızda</a>
+      <a class="nav-cta" href="#rezervasyon">Rezervasyon</a>
+    </nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <p class="eyebrow">N&G Catering</p>
+      <h1>Nişan Menüsü</h1>
+      <p>Nişan gününüzü sevdiklerinizle paylaşacağınız güzel bir sofrayla tamamlayın. Menü seçenekleri ve fotoğraflar bu sayfada yer alacak.</p>
+    </section>
+    <section class="section menu-content">
+      <div class="section-heading"><h2>Menü ve Sunumlarımız</h2><p>Nişan gününüz için hazırlayacağınız ikramları ve menü fotoğraflarını burada sergileyebilirsiniz.</p></div>
+      <div class="menu-items">
+        <article class="menu-item">
+          <div class="photo-placeholder"><span>Nişan Sofrası fotoğrafı eklenecek</span></div>
+          <div class="menu-item-body"><h3>Nişan Sofrası</h3><p>Bu alana nişan sofrası için açıklama ve içerik bilgilerini ekleyebilirsiniz.</p></div>
+        </article>
+        <article class="menu-item">
+          <div class="photo-placeholder"><span>Tatlı ve İkramlar fotoğrafı eklenecek</span></div>
+          <div class="menu-item-body"><h3>Tatlı ve İkramlar</h3><p>Bu alana tatlı ve i̇kramlar için açıklama ve içerik bilgilerini ekleyebilirsiniz.</p></div>
+        </article>
+        <article class="menu-item">
+          <div class="photo-placeholder"><span>Sunum Detayları fotoğrafı eklenecek</span></div>
+          <div class="menu-item-body"><h3>Sunum Detayları</h3><p>Bu alana sunum detayları için açıklama ve içerik bilgilerini ekleyebilirsiniz.</p></div>
+        </article>
+      </div>
+      <div class="note-panel">Menü içerikleri ve fotoğraflar eklendikçe bu sayfa güncellenecektir. Bilgi almak veya talep oluşturmak için rezervasyon formunu kullanabilirsiniz.</div>
+    </section>
+    <section class="reservation-section" id="rezervasyon">
+      <div class="reservation-wrap">
+        <div class="reservation-heading"><h2>Rezervasyon Talebi</h2><p>Bilgilerinizi yazın; WhatsApp mesajınız hazırlansın.</p></div>
+        <form class="reservation-form" data-default-event="Nişan Menüsü">
+          <div class="form-field"><label for="name">Adınız Soyadınız *</label><input id="name" name="name" type="text" autocomplete="name" required></div>
+          <div class="form-field"><label for="phone">Telefon Numaranız *</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></div>
+          <div class="form-field"><label for="event">Menü / Talep *</label><select id="event" name="event" required><option value="Nişan Menüsü">Nişan Menüsü</option><option value="Düğün Menüsü">Düğün Menüsü</option><option value="Doğum Günü Menüsü">Doğum Günü Menüsü</option><option value="Gün Menüsü">Gün Menüsü</option><option value="Günlük Ev Yemekleri">Günlük Ev Yemekleri</option><option value="Diğer">Diğer</option></select></div>
+          <div class="form-field"><label for="date">Tarih</label><input id="date" name="date" type="date"></div>
+          <div class="form-field"><label for="guests">Kişi Sayısı (isteğe bağlı)</label><input id="guests" name="guests" type="number" min="1" placeholder="Örn. 30"></div>
+          <div class="form-field full"><label for="message">Mesajınız *</label><textarea id="message" name="message" placeholder="Talebinizin ayrıntılarını yazın..." required></textarea></div>
+          <button class="button form-submit" type="submit">WhatsApp ile Gönder</button>
+          <p class="form-hint">WhatsApp açıldığında mesajı göndermek için uygulamada ayrıca Gönder'e basmanız gerekir.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">N&G CATERING</div>
+    <p>Özel günler ve günlük sofralar için özenle.</p>
+    <div class="footer-links"><a href="index.html">Anasayfa</a><a href="nisan.html">Nişan</a><a href="dugun.html">Düğün</a><a href="dogum-gunu.html">Doğum Günü</a><a href="gun.html">Gün</a><a href="gunluk-ev-yemekleri.html">Günlük Ev Yemekleri</a><a href="#rezervasyon">Rezervasyon</a></div>
+    <p>© 2026 N&G Catering. Tüm hakları saklıdır.</p>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/905340532730" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp üzerinden N&G Catering'e ulaşın" title="WhatsApp ile iletişim">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.463 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.437-9.884 9.89-9.884 2.64 0 5.12 1.03 6.984 2.897a9.82 9.82 0 0 1 2.89 6.99c-.003 5.45-4.437 9.885-9.881 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.89c0 2.096.547 4.142 1.588 5.946L.057 24l6.335-1.662a11.86 11.86 0 0 0 5.657 1.441h.005c6.554 0 11.89-5.335 11.893-11.89a11.82 11.82 0 0 0-3.482-8.401z"/></svg>
+  </a>
+</body>
+</html>
