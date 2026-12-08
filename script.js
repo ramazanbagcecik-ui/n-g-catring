@@ -1,10 +1,6 @@
 (() => {
   const nav = document.querySelector('.site-nav');
   const menuToggle = document.querySelector('.menu-toggle');
-  const dropdown = document.querySelector('.dropdown');
-  const dropdownToggle = document.querySelector('.dropdown-toggle');
-  const nested = document.querySelector('.nested-dropdown');
-  const nestedToggle = document.querySelector('.nested-toggle');
 
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', () => {
@@ -12,20 +8,6 @@
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Menüyü kapat' : 'Menüyü aç');
       menuToggle.textContent = open ? '×' : '☰';
-    });
-  }
-
-  if (dropdown && dropdownToggle) {
-    dropdownToggle.addEventListener('click', () => {
-      const open = dropdown.classList.toggle('open');
-      dropdownToggle.setAttribute('aria-expanded', String(open));
-    });
-  }
-
-  if (nested && nestedToggle) {
-    nestedToggle.addEventListener('click', () => {
-      const open = nested.classList.toggle('open');
-      nestedToggle.setAttribute('aria-expanded', String(open));
     });
   }
 
@@ -37,10 +19,6 @@
         menuToggle.setAttribute('aria-label', 'Menüyü aç');
         menuToggle.textContent = '☰';
       }
-      if (dropdown) dropdown.classList.remove('open');
-      if (dropdownToggle) dropdownToggle.setAttribute('aria-expanded', 'false');
-      if (nested) nested.classList.remove('open');
-      if (nestedToggle) nestedToggle.setAttribute('aria-expanded', 'false');
     });
   });
 
@@ -51,20 +29,28 @@
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const phone = String(data.get('phone') || '').trim();
-      const service = String(data.get('event') || '').trim();
+      const product = String(data.get('event') || '').trim();
       const date = String(data.get('date') || '').trim();
-      const quantity = String(data.get('guests') || '').trim();
+      const quantity = String(data.get('quantity') || '').trim();
       const message = String(data.get('message') || '').trim();
       const text = [
-        'Merhaba N&G Ev Tadında, bilgi ve sipariş/rezervasyon talebinde bulunmak istiyorum.',
-        '', `Ad Soyad: ${name}`, `Telefon: ${phone}`, `Hizmet: ${service}`,
-        `Tarih: ${date || 'Belirtilmedi'}`, `Kişi / Porsiyon: ${quantity || 'Belirtilmedi'}`,
-        '', 'Mesajım:', message
+        'Merhaba N&G Ev Tadında, sipariş / rezervasyon talebinde bulunmak istiyorum.',
+        '',
+        `Ad Soyad: ${name}`,
+        `Telefon: ${phone}`,
+        `Ürün: ${product}`,
+        `İstenen Tarih: ${date || 'Belirtilmedi'}`,
+        `Adet / Porsiyon: ${quantity || 'Belirtilmedi'}`,
+        '',
+        'Mesajım:',
+        message
       ].join('\n');
       const whatsappUrl = `https://wa.me/905340532730?text=${encodeURIComponent(text)}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
   });
 
-  document.querySelectorAll('.year').forEach((el) => el.textContent = new Date().getFullYear());
+  document.querySelectorAll('.year').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
 })();

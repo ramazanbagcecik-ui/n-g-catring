@@ -1,40 +1,31 @@
-# N&G Ev Tadında Web Sitesi
+# N&G Ev Tadında
 
-N&G'nin üç ana hizmet alanı için hazırlanmış, mobil uyumlu statik web sitesidir:
+N&G Ev Tadında için mobil uyumlu, iki sayfalı statik web sitesi.
 
-1. Günlük Ev Yemekleri
-2. İkramlıklar
-3. Özel Gün Menüleri (Nişan, Düğün, Doğum Günü, Gün Davetleri)
+## Site bölümleri
+- `index.html` — Anasayfa, ikramlık tanıtımı, galeri, hakkımızda ve sipariş / rezervasyon formu.
+- `ikramliklar.html` — İkramlık çeşitleri ve sipariş / rezervasyon formu.
+- `style.css` — Krem, koyu kahve, yeşil ve siyah renk paleti ile responsive tasarım.
+- `script.js` — Mobil menü, WhatsApp sipariş / rezervasyon mesajı.
 
-## Dosyalar
-
-- `index.html` — Anasayfa
-- `gunluk-ev-yemekleri.html` — Günlük ev yemekleri
-- `ikramliklar.html` — İkramlıklar
-- `ozel-gun-menuleri.html` — Özel gün menülerinin genel sayfası
-- `nisan.html` — Nişan menüsü
-- `dugun.html` — Düğün menüsü
-- `dogum-gunu.html` — Doğum günü menüsü
-- `gun.html` — Gün davetleri
-- `style.css` — Ortak tasarım ve responsive görünüm
-- `script.js` — Mobil menü, alt menüler ve WhatsApp formları
+## İkramlık çeşitleri
+- Börekler: Kıymalı, peynirli, patatesli
+- Sarma: Vişneli sarma, zeytinyağlı sarma, etli sarma
+- İçli köfte
+- Mantı
+- Poğaçalar
+- Tatlılar
+- Özel sunum tabakları
 
 ## GitHub Pages'e yükleme
-
-ZIP dosyasını bilgisayarınıza çıkarın. İçindeki dosyaların tamamını depo ana dizinine yükleyin. `index.html`, `style.css` ve `script.js` aynı ana dizinde olmalıdır. Eski dosyaların üzerine yazmayı onaylayın.
+ZIP dosyasını bilgisayarınıza çıkarın. İçindeki `index.html`, `ikramliklar.html`, `style.css`, `script.js` ve `README.md` dosyalarının tamamını GitHub deposunun ana dizinine yükleyin. Eski dosyaların üzerine yazın ve artık kullanılmayan eski HTML sayfalarını depodan kaldırın.
 
 ## Fotoğraf ekleme
-
-Ana dizinde `images` klasörü oluşturup görselleri buraya koyabilirsiniz. Örnek:
+Ana dizinde `images` klasörü oluşturup fotoğrafları buraya koyabilirsiniz. Örneğin:
 
 ```html
-<img class="menu-photo" src="images/icli-kofte.jpg" alt="Ev yapımı içli köfte">
+<img class="menu-photo" src="images/borek.jpg" alt="Kıymalı börek">
 ```
 
-## WhatsApp rezervasyon / sipariş formu
-
-Formlar ziyaretçinin doldurduğu bilgileri `+90 534 053 27 30` numarasına WhatsApp mesaj taslağı olarak aktarır. Kullanıcı WhatsApp ekranında Gönder'e kendisi basmalıdır. Formlar sunucuya veya veritabanına kayıt yapmaz.
-
-## Marka adı
-
-İşletmenin isim kararı henüz kesinleşmediği için site başlığında şimdilik `N&G` kullanılmıştır. Böylece ileride alt başlık veya marka adı kolayca güncellenebilir.
+## WhatsApp
+Formlar, girilen sipariş / rezervasyon bilgilerini `+90 534 053 27 30` numarasına WhatsApp mesaj taslağı olarak aktarır. Ziyaretçinin WhatsApp uygulamasında Gönder düğmesine kendisinin basması gerekir. Formlar sunucuya veya veritabanına kayıt yapmaz.
