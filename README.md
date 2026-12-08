@@ -3,15 +3,17 @@
 Mobil ve masaüstü uyumlu statik web sitesi.
 
 ## Site dosyaları
-- `index.html` — Anasayfa, galeri, hakkımızda ve sipariş / rezervasyon formu.
-- `ikramliklar.html` — İkramlık çeşitlerinin ayrı sayfası.
-- `nisan-menusu.html` — Nişan Menüsü sayfası.
-- `dogum-gunu-menusu.html` — Doğum Günü Menüsü sayfası.
-- `ozel-gun-menusu.html` — Özel Gün Menüsü sayfası.
+- `index.html` — Anasayfa ve sipariş / rezervasyon formu.
+- `ikramliklar.html` — İkramlık çeşitleri.
+- `nisan-menusu.html` — Nişan Menüsü.
+- `dogum-gunu-menusu.html` — Doğum Günü Menüsü.
+- `ozel-gun-menusu.html` — Özel Gün Menüsü.
+- `galeri.html` — Ayrı fotoğraf galerisi sayfası.
+- `hakkimizda.html` — Ayrı Hakkımızda sayfası; fotoğraf alanları sonradan doldurulabilir.
 - `style.css` — Ortak tasarım ve mobil düzen.
-- `script.js` — Mobil menü, açılır Özel Gün Menüleri bağlantısı ve WhatsApp formu.
+- `script.js` — Mobil menü, açılır menü ve WhatsApp rezervasyon formu.
 
-## Üst menü yapısı
+## Üst menü
 - Anasayfa
 - İkramlıklar
 - Özel Gün Menüleri
@@ -22,7 +24,7 @@ Mobil ve masaüstü uyumlu statik web sitesi.
 - Hakkımızda
 - Rezervasyon
 
-Anasayfada ayrı bir ikramlıklar bölümü veya "Menülerimiz" bölümü bulunmaz. İkramlıklar kendi sayfasında; üç özel gün menüsü de kendi HTML sayfasındadır.
+Anasayfada ayrı bir ikramlıklar bölümü, galeri bölümü veya Hakkımızda metin bölümü bulunmaz. Galeri `galeri.html`, Hakkımızda `hakkimizda.html` sayfasındadır.
 
 ## İkramlık çeşitleri
 - Börekler: Kıymalı, peynirli, patatesli
@@ -33,13 +35,11 @@ Anasayfada ayrı bir ikramlıklar bölümü veya "Menülerimiz" bölümü bulunm
 - Tatlılar
 - Özel sunum tabakları
 
-## GitHub Pages'e yükleme
-ZIP dosyasını çıkarın ve içindeki dosyaları GitHub deposunun ana dizinine yükleyin. Dosyaları alt klasöre koymayın. Var olan `index.html`, `ikramliklar.html`, `style.css`, `script.js` dosyalarının üzerine yazın; `nisan-menusu.html`, `dogum-gunu-menusu.html` ve `ozel-gun-menusu.html` dosyalarını da ekleyin.
-
-Daha önceki sürümlerden kalan `nisan.html`, `dugun.html`, `gun.html` ve `dogum-gunu.html` dosyaları artık kullanılmıyor; GitHub deposunda varsa silebilirsiniz.
-
 ## Fotoğraf ekleme
-Fotoğraf yer tutucuları daha sonra gerçek işletme fotoğraflarıyla değiştirilebilir.
+`galeri.html` ve `hakkimizda.html` içindeki `photo-placeholder` alanları daha sonra kendi fotoğraflarınızla değiştirilebilir. Fotoğraf dosyalarını örneğin `images` klasörüne koyup ilgili HTML alanına `<img src="images/fotograf-adi.jpg" alt="Fotoğraf açıklaması">` ekleyebilirsiniz.
+
+## GitHub Pages'e yükleme
+ZIP dosyasını çıkarın ve içindeki dosyaların tamamını GitHub deposunun ana dizinine yükleyin. Alt klasöre koymayın. Var olan dosyaların üzerine yazın; yeni `galeri.html` ve `hakkimizda.html` dosyalarını ekleyin.
 
 ## WhatsApp
 Sipariş ve rezervasyon formları, bilgileri `+90 534 053 27 30` numarasına WhatsApp mesaj taslağı olarak aktarır. Müşterinin WhatsApp ekranında Gönder düğmesine kendisinin basması gerekir. Formlar sunucuya veya veritabanına kayıt yapmaz.

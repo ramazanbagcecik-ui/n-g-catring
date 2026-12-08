@@ -118,3 +118,6 @@ a { color: inherit; }
   .whatsapp-float { width: 57px; height: 57px; right: 16px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
+
+/* Hakkımızda sayfasına sonradan eklenecek fotoğraflar */
+.about-gallery img { display: block; width: 100%; min-height: 210px; height: 100%; object-fit: cover; border-radius: 13px; }
