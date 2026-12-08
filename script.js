@@ -3,6 +3,8 @@
   const menuToggle = document.querySelector('.menu-toggle');
   const dropdown = document.querySelector('.dropdown');
   const dropdownToggle = document.querySelector('.dropdown-toggle');
+  const nested = document.querySelector('.nested-dropdown');
+  const nestedToggle = document.querySelector('.nested-toggle');
 
   if (menuToggle && nav) {
     menuToggle.addEventListener('click', () => {
@@ -20,6 +22,13 @@
     });
   }
 
+  if (nested && nestedToggle) {
+    nestedToggle.addEventListener('click', () => {
+      const open = nested.classList.toggle('open');
+      nestedToggle.setAttribute('aria-expanded', String(open));
+    });
+  }
+
   document.querySelectorAll('.site-nav a').forEach((link) => {
     link.addEventListener('click', () => {
       if (nav) nav.classList.remove('is-open');
@@ -30,41 +39,32 @@
       }
       if (dropdown) dropdown.classList.remove('open');
       if (dropdownToggle) dropdownToggle.setAttribute('aria-expanded', 'false');
+      if (nested) nested.classList.remove('open');
+      if (nestedToggle) nestedToggle.setAttribute('aria-expanded', 'false');
     });
   });
 
   document.querySelectorAll('.reservation-form').forEach((form) => {
-    const eventSelect = form.querySelector('[name="event"]');
-    const defaultEvent = form.dataset.defaultEvent;
-    if (eventSelect && defaultEvent) eventSelect.value = defaultEvent;
-
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!form.reportValidity()) return;
-
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const phone = String(data.get('phone') || '').trim();
-      const eventType = String(data.get('event') || '').trim();
+      const service = String(data.get('event') || '').trim();
       const date = String(data.get('date') || '').trim();
-      const guests = String(data.get('guests') || '').trim();
+      const quantity = String(data.get('guests') || '').trim();
       const message = String(data.get('message') || '').trim();
-
       const text = [
-        'Merhaba N&G Catering, rezervasyon talebinde bulunmak istiyorum.',
-        '',
-        `Ad Soyad: ${name}`,
-        `Telefon: ${phone}`,
-        `Talep: ${eventType}`,
-        `Tarih: ${date || 'Belirtilmedi'}`,
-        `Kişi Sayısı: ${guests || 'Belirtilmedi'}`,
-        '',
-        'Mesajım:',
-        message
+        'Merhaba N&G Ev Tadında, bilgi ve sipariş/rezervasyon talebinde bulunmak istiyorum.',
+        '', `Ad Soyad: ${name}`, `Telefon: ${phone}`, `Hizmet: ${service}`,
+        `Tarih: ${date || 'Belirtilmedi'}`, `Kişi / Porsiyon: ${quantity || 'Belirtilmedi'}`,
+        '', 'Mesajım:', message
       ].join('\n');
-
       const whatsappUrl = `https://wa.me/905340532730?text=${encodeURIComponent(text)}`;
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     });
   });
+
+  document.querySelectorAll('.year').forEach((el) => el.textContent = new Date().getFullYear());
 })();

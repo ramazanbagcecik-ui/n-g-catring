@@ -1,32 +1,40 @@
-# N&G Catering Web Sitesi
+# N&G Ev Tadında Web Sitesi
 
-Bu depo, N&G Catering için hazırlanmış mobil uyumlu, statik bir web sitesidir.
+N&G'nin üç ana hizmet alanı için hazırlanmış, mobil uyumlu statik web sitesidir:
+
+1. Günlük Ev Yemekleri
+2. İkramlıklar
+3. Özel Gün Menüleri (Nişan, Düğün, Doğum Günü, Gün Davetleri)
 
 ## Dosyalar
 
-- `index.html` — Ana sayfa
-- `nisan.html` — Nişan menüsü sayfası
-- `dugun.html` — Düğün menüsü sayfası
-- `dogum-gunu.html` — Doğum günü menüsü sayfası
-- `gun.html` — Gün menüsü sayfası
-- `gunluk-ev-yemekleri.html` — Günlük ev yemekleri sayfası
-- `style.css` — Ortak tasarım ve mobil görünüm
-- `script.js` — Mobil menü ve WhatsApp rezervasyon formu
+- `index.html` — Anasayfa
+- `gunluk-ev-yemekleri.html` — Günlük ev yemekleri
+- `ikramliklar.html` — İkramlıklar
+- `ozel-gun-menuleri.html` — Özel gün menülerinin genel sayfası
+- `nisan.html` — Nişan menüsü
+- `dugun.html` — Düğün menüsü
+- `dogum-gunu.html` — Doğum günü menüsü
+- `gun.html` — Gün davetleri
+- `style.css` — Ortak tasarım ve responsive görünüm
+- `script.js` — Mobil menü, alt menüler ve WhatsApp formları
 
-## GitHub'a yükleme
+## GitHub Pages'e yükleme
 
-ZIP dosyasını bilgisayarınıza çıkarın. İçindeki tüm dosya ve klasörleri GitHub deposunun ana dizinine yükleyin. `index.html` dosyası depo ana dizininde bulunmalıdır.
+ZIP dosyasını bilgisayarınıza çıkarın. İçindeki dosyaların tamamını depo ana dizinine yükleyin. `index.html`, `style.css` ve `script.js` aynı ana dizinde olmalıdır. Eski dosyaların üzerine yazmayı onaylayın.
 
 ## Fotoğraf ekleme
 
-Şimdilik sayfalarda fotoğraf yer tutucuları bulunur. Fotoğraf eklemek için depo ana dizininde `images` adlı bir klasör oluşturun. Fotoğraflarınızı bu klasöre yükleyin. İlgili HTML sayfasındaki `.photo-placeholder` alanını aşağıdaki gibi bir görselle değiştirin:
+Ana dizinde `images` klasörü oluşturup görselleri buraya koyabilirsiniz. Örnek:
 
 ```html
-<img class="menu-photo" src="images/nisan-sofrasi.jpg" alt="Nişan ikramları">
+<img class="menu-photo" src="images/icli-kofte.jpg" alt="Ev yapımı içli köfte">
 ```
 
-Fotoğrafın yolu ve dosya adındaki büyük/küçük harfler aynı olmalıdır.
+## WhatsApp rezervasyon / sipariş formu
 
-## Rezervasyon ve WhatsApp
+Formlar ziyaretçinin doldurduğu bilgileri `+90 534 053 27 30` numarasına WhatsApp mesaj taslağı olarak aktarır. Kullanıcı WhatsApp ekranında Gönder'e kendisi basmalıdır. Formlar sunucuya veya veritabanına kayıt yapmaz.
 
-Rezervasyon formları, ziyaretçinin girdiği bilgileri WhatsApp üzerinden `+90 534 053 27 30` numarasına mesaj taslağı olarak açar. Ziyaretçinin WhatsApp ekranında **Gönder** tuşuna kendisinin basması gerekir. Formlar ayrıca sunucuya veya veritabanına kayıt yapmaz.
+## Marka adı
+
+İşletmenin isim kararı henüz kesinleşmediği için site başlığında şimdilik `N&G` kullanılmıştır. Böylece ileride alt başlık veya marka adı kolayca güncellenebilir.
