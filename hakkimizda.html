@@ -24,6 +24,17 @@
         max-height: 82px;
       }
     }
+    .about-emblem {
+      display: block;
+      width: clamp(128px, 17vw, 190px);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      margin: 0 auto 18px;
+    }
+    @media (max-width: 760px) {
+      .about-emblem { width: 138px; margin-bottom: 14px; }
+    }
   </style>
 
   <script src="script.js" defer></script>
@@ -52,6 +63,7 @@
 <main>
   <section class="page-hero">
     <p class="eyebrow">N&amp;G Ev Tadında</p>
+    <img class="about-emblem" src="ng-mutfak-amblem.webp" alt="N&G Mutfak logosu" width="220" height="220" decoding="async">
     <h1>Hakkımızda</h1>
     <p class="section-intro">N&amp;G Ev Tadında'yı ve sofralarımıza verdiğimiz önemi yakından tanıyın.</p>
   </section>
