@@ -7,11 +7,30 @@
   <meta name="theme-color" content="#f3ebdd">
   <title>Hakkımızda | N&amp;G Ev Tadında</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Anasayfadaki yatay logo ile aynı görünüm; küçük ekranlara uyumlu. */
+    .brand { min-width: 0; flex-shrink: 0; }
+    .brand-logo {
+      display: block;
+      width: clamp(185px, 23vw, 270px);
+      height: auto;
+      max-height: 96px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    @media (max-width: 760px) {
+      .brand-logo {
+        width: min(220px, 57vw);
+        max-height: 82px;
+      }
+    }
+  </style>
+
   <script src="script.js" defer></script>
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="N&G Ev Tadında ana sayfa"><span class="brand-main">N&amp;G</span><span class="brand-sub">EV TADINDA</span></a>
+  <a class="brand" href="index.html" aria-label="N&G Ev Tadında ana sayfa"><img class="brand-logo" src="ng-ev-tadinda-logo.webp" alt="N&G Mutfak – Ev Tadında" width="780" height="299" decoding="async"></a>
   <button class="menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
   <nav class="site-nav" aria-label="Ana menü">
     <a href="index.html">Anasayfa</a>
